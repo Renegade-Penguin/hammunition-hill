@@ -25,7 +25,7 @@
 # from requirements/ (compiled with `uv pip compile --generate-hashes`; the
 # command is the first lines of each lock). Dependabot moves the digest and the
 # lock files.
-FROM python:3.15-slim@sha256:65a65fc7b30b06cb6df4930fd4650697cb23f4c2698ab81fc87e4b031bc36928 AS build
+FROM python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a AS build
 WORKDIR /src
 COPY requirements/build.txt ./requirements/build.txt
 RUN pip install --no-cache-dir --require-hashes -r requirements/build.txt
@@ -34,7 +34,7 @@ COPY src ./src
 COPY web ./web
 RUN python -m build --no-isolation --wheel -o /dist
 
-FROM python:3.15-slim@sha256:65a65fc7b30b06cb6df4930fd4650697cb23f4c2698ab81fc87e4b031bc36928
+FROM python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a
 # The wheel carries web/ and the question pools; nothing else from the
 # repository is needed at runtime. Dependencies (sgp4 included) come from the
 # hash-checked lock, the wheel itself without a second resolution.
